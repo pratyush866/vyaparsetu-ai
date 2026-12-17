@@ -1,0 +1,60 @@
+{
+  "journey_id": "fssai_msme_registration_v1",
+  "journey_name": "FSSAI Food Business Registration & State License",
+  "clauses": {
+    "FSSAI-REG-2.1": {
+      "clause_id": "FSSAI-REG-2.1",
+      "title": "Petty Food Business Operator — Basic Registration",
+      "source": "Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011 — Reg 2.1.1",
+      "summary": "Food businesses with annual turnover up to INR 12,00,000 (12 Lakhs) operating within a single state qualify for Basic Registration (Form A)."
+    },
+    "FSSAI-LIC-2.2": {
+      "clause_id": "FSSAI-LIC-2.2",
+      "title": "State License Threshold",
+      "source": "FSSAI Licensing & Registration Regulations — Reg 2.1.2",
+      "summary": "Food businesses with annual turnover above INR 12,00,000 and up to INR 20,00,00,000 (20 Crore) within a single state require a State License (Form B)."
+    },
+    "FSSAI-CEN-2.3": {
+      "clause_id": "FSSAI-CEN-2.3",
+      "title": "Central License — Inter-State / High Turnover",
+      "source": "FSSAI Licensing & Registration Regulations — Schedule 1",
+      "summary": "Businesses with annual turnover above INR 20 Crore or operating across multiple states in covered categories require a Central License."
+    },
+    "FSSAI-DOC-01": {
+      "clause_id": "FSSAI-DOC-01",
+      "title": "Identity & PAN Verification",
+      "source": "FSSAI Form A/B Annexure — Mandatory Identity Proof",
+      "summary": "Valid Government Photo ID (Aadhaar/Voter ID) and Business/Proprietor PAN are mandatory for all registration and license tiers."
+    },
+    "FSSAI-DOC-02": {
+      "clause_id": "FSSAI-DOC-02",
+      "title": "Possession of Premises Proof",
+      "source": "FSSAI Form A/B Annexure — Premises Documentation",
+      "summary": "Owned premises require property tax receipt/sale deed/electricity bill. Rented premises require a valid Rent Agreement and Landlord NOC."
+    },
+    "FSSAI-DOC-03": {
+      "clause_id": "FSSAI-DOC-03",
+      "title": "Food Safety Management System (FSMS) & Layout Plan",
+      "source": "FSSAI Form B Annexure — State License Requirements",
+      "summary": "State License applicants must submit a signed FSMS plan, list of food categories, and kitchen/unit layout blueprint."
+    },
+    "FSSAI-DOC-04": {
+      "clause_id": "FSSAI-DOC-04",
+      "title": "Water Analysis Report (Manufacturing / Processing)",
+      "source": "FSSAI Form B — Condition of License",
+      "summary": "Chemical and bacteriological water test report from a NABL-accredited lab is required for food manufacturing/processing units using water as an ingredient."
+    },
+    "FSSAI-ESC-01": {
+      "clause_id": "FSSAI-ESC-01",
+      "title": "Shared / Hybrid Kitchen & Conflicting Record Clarification",
+      "source": "FSSAI Advisory — Cloud Kitchen & Shared Premises Compliance",
+      "summary": "Dual/shared premises or conflicting statutory registrations (e.g., mismatched GST/Udyam categories) require Designated Officer clarification before filing."
+    },
+    "FSSAI-ELIG-01": {
+      "clause_id": "FSSAI-ELIG-01",
+      "title": "Active Business & Valid Premise Prerequisite",
+      "source": "FSSAI Eligibility Prerequisite — Reg 2.1",
+      "summary": "An operational or ready-to-launch food business with identifiable premises and valid identity proof is required before initiating registration."
+    }
+  }
+}

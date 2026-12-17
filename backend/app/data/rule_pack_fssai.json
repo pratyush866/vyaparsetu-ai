@@ -1,0 +1,223 @@
+{
+  "journey_id": "fssai_msme_registration_v1",
+  "journey_name": "FSSAI Food Business Registration & State License",
+  "mandatory_facts": [
+    "business_type",
+    "annual_turnover_inr",
+    "premises_type",
+    "state"
+  ],
+  "document_labels": {
+    "pan": "Proprietor / Business PAN Card",
+    "aadhaar": "Aadhaar / Government Photo ID",
+    "electricity_bill": "Owned Premises Proof (Electricity Bill / Sale Deed)",
+    "rent_agreement": "Registered Rent / Lease Agreement",
+    "noc_owner": "Landlord No Objection Certificate (NOC)",
+    "fsms_plan": "Food Safety Management System (FSMS) Declaration",
+    "layout_plan": "Kitchen / Processing Unit Layout Plan",
+    "water_test_report": "NABL Water Potability Test Report"
+  },
+  "eligibility_exclusions": [
+    {
+      "rule_id": "R-ELIG-01",
+      "title": "Operational Business & Valid Premises Prerequisite",
+      "clause_id": "FSSAI-ELIG-01",
+      "reason": "Business is not yet operational or lacks identifiable premises.",
+      "when": {
+        "any_of": [
+          { "field": "business_type", "op": "eq", "value": "not_started" },
+          { "field": "premises_type", "op": "eq", "value": "none" }
+        ]
+      }
+    }
+  ],
+  "pathways": [
+    {
+      "id": "central_license",
+      "name": "FSSAI Central License (Form B)",
+      "rule_id": "R-PATH-CEN",
+      "title": "Central License Applicability",
+      "clause_id": "FSSAI-CEN-2.3",
+      "reason_template": "Inter-state supply or turnover INR {turnover:,} exceeds State License threshold.",
+      "inapplicable_siblings": [
+        {
+          "rule_id": "R-PATH-REG",
+          "title": "Basic Registration",
+          "clause_id": "FSSAI-REG-2.1",
+          "reason": "Turnover/scope exceeds Basic Registration limit (INR 12 Lakhs)."
+        },
+        {
+          "rule_id": "R-PATH-STATE",
+          "title": "State License",
+          "clause_id": "FSSAI-LIC-2.2",
+          "reason": "Inter-state supply or turnover > 20 Crore requires Central License instead of State License."
+        }
+      ],
+      "when": {
+        "any_of": [
+          { "field": "interstate_supply", "op": "is_true" },
+          { "field": "annual_turnover_inr", "op": "gt", "value": 200000000 }
+        ]
+      }
+    },
+    {
+      "id": "state_license",
+      "name": "FSSAI State License (Form B)",
+      "rule_id": "R-PATH-STATE",
+      "title": "State License Applicability",
+      "clause_id": "FSSAI-LIC-2.2",
+      "reason_template": "Annual turnover INR {turnover:,} is above INR 12,00,000 within single state.",
+      "inapplicable_siblings": [
+        {
+          "rule_id": "R-PATH-REG",
+          "title": "Basic Registration",
+          "clause_id": "FSSAI-REG-2.1",
+          "reason": "Turnover exceeds INR 12,00,000 petty FBO limit."
+        }
+      ],
+      "when": {
+        "field": "annual_turnover_inr",
+        "op": "gt",
+        "value": 1200000
+      }
+    },
+    {
+      "id": "basic_registration",
+      "name": "FSSAI Basic Registration (Form A)",
+      "rule_id": "R-PATH-REG",
+      "title": "Basic Registration Applicability",
+      "clause_id": "FSSAI-REG-2.1",
+      "reason_template": "Annual turnover INR {turnover:,} is within INR 12,00,000 limit.",
+      "inapplicable_siblings": [
+        {
+          "rule_id": "R-PATH-STATE",
+          "title": "State License",
+          "clause_id": "FSSAI-LIC-2.2",
+          "reason": "Turnover is within Basic Registration threshold."
+        }
+      ],
+      "when": { "always": true }
+    }
+  ],
+  "unresolved_rules": [
+    {
+      "rule_id": "R-UNRES-SHARED",
+      "title": "Shared / Dual Kitchen Premises Verification",
+      "clause_id": "FSSAI-ESC-01",
+      "reason": "Hybrid/shared coworking kitchen requires Designated Officer clarification on primary premises NOC.",
+      "when": { "field": "premises_type", "op": "eq", "value": "shared_kitchen" }
+    },
+    {
+      "rule_id": "R-UNRES-CONFLICT",
+      "title": "Conflicting Statutory Record Resolution",
+      "clause_id": "FSSAI-ESC-01",
+      "reason_field": "conflict_details",
+      "reason": "Conflicting business category across GST/Udyam records requires official clarification.",
+      "when": { "field": "has_conflicting_info", "op": "is_true" }
+    }
+  ],
+  "document_groups": [
+    {
+      "rule_id": "R-DOC-ID",
+      "title": "Identity & PAN Verification",
+      "bucket": "Applicable",
+      "clause_id": "FSSAI-DOC-01",
+      "reason": "PAN and Aadhaar/Govt Photo ID are mandatory for all tiers.",
+      "when": { "always": true },
+      "docs": [
+        { "doc_key": "pan", "required": true, "note": "Mandatory proprietor/business PAN." },
+        { "doc_key": "aadhaar", "required": true, "note": "Mandatory proprietor Aadhaar / Govt ID." }
+      ]
+    },
+    {
+      "rule_id": "R-DOC-RENT",
+      "title": "Rented Premises Agreement & Owner NOC",
+      "bucket": "Conditional",
+      "clause_id": "FSSAI-DOC-02",
+      "reason": "Triggered because premises_type is 'rented'.",
+      "when": { "field": "premises_type", "op": "eq", "value": "rented" },
+      "docs": [
+        { "doc_key": "rent_agreement", "required": true, "note": "Required for rented premises." },
+        { "doc_key": "noc_owner", "required": true, "note": "Landlord NOC required for rented premises." },
+        { "doc_key": "electricity_bill", "required": false, "note": "Only for owned premises." }
+      ]
+    },
+    {
+      "rule_id": "R-DOC-OWN",
+      "title": "Owned / Home-Based Premises Proof",
+      "bucket": "Conditional",
+      "clause_id": "FSSAI-DOC-02",
+      "reason": "Triggered because premises_type is owned/home_based.",
+      "when": { "field": "premises_type", "op": "in", "value": ["owned", "home_based"] },
+      "docs": [
+        { "doc_key": "electricity_bill", "required": true, "note": "Utility bill / property proof for owned premises." },
+        { "doc_key": "rent_agreement", "required": false, "note": "Not required for owned premises." },
+        { "doc_key": "noc_owner", "required": false, "note": "Not required for owned premises." }
+      ]
+    },
+    {
+      "rule_id": "R-DOC-PENDING-PREM",
+      "title": "Premises Proof Pending Clarification",
+      "bucket": "Conditional",
+      "clause_id": "FSSAI-DOC-02",
+      "emit_rule": false,
+      "when": {
+        "all_of": [
+          { "field": "premises_type", "op": "neq", "value": "rented" },
+          { "field": "premises_type", "op": "not_in", "value": ["owned", "home_based"] }
+        ]
+      },
+      "docs": [
+        { "doc_key": "rent_agreement", "required": true, "conditional": true, "note": "Pending premises clarification." },
+        { "doc_key": "noc_owner", "required": true, "conditional": true, "note": "Pending premises clarification." }
+      ]
+    },
+    {
+      "rule_id": "R-DOC-FSMS",
+      "title": "FSMS Plan & Unit Layout Blueprint",
+      "bucket": "Applicable",
+      "clause_id": "FSSAI-DOC-03",
+      "reason": "Mandatory for State/Central License (Form B).",
+      "when": {
+        "any_of": [
+          { "field": "annual_turnover_inr", "op": "gt", "value": 1200000 },
+          { "field": "interstate_supply", "op": "is_true" }
+        ]
+      },
+      "docs": [
+        { "doc_key": "fsms_plan", "required": true, "note": "Signed FSMS declaration for State/Central License." },
+        { "doc_key": "layout_plan", "required": true, "note": "Kitchen/unit layout plan for State/Central License." }
+      ],
+      "else_docs": [
+        { "doc_key": "fsms_plan", "required": false, "note": "Not required for Basic Registration (Form A)." },
+        { "doc_key": "layout_plan", "required": false, "note": "Not required for Basic Registration (Form A)." }
+      ]
+    },
+    {
+      "rule_id": "R-DOC-WATER",
+      "title": "NABL Water Analysis Report",
+      "bucket": "Conditional",
+      "clause_id": "FSSAI-DOC-04",
+      "reason": "Required because business involves food manufacturing/catering above INR 12L.",
+      "else_bucket": "Inapplicable",
+      "else_reason": "Not applicable for current business_type/tier.",
+      "when": {
+        "all_of": [
+          {
+            "any_of": [
+              { "field": "annual_turnover_inr", "op": "gt", "value": 1200000 },
+              { "field": "interstate_supply", "op": "is_true" }
+            ]
+          },
+          { "field": "business_type", "op": "in", "value": ["food_manufacturer", "catering"] }
+        ]
+      },
+      "docs": [
+        { "doc_key": "water_test_report", "required": true, "note": "NABL lab water report required." }
+      ],
+      "else_docs": [
+        { "doc_key": "water_test_report", "required": false, "note": "Not required for current business type/tier." }
+      ]
+    }
+  ]
+}

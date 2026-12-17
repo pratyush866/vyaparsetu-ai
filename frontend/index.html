@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyaparSetu AI — MSME Regulatory Readiness &amp; Compliance Desk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%230B2545'/><circle cx='32' cy='32' r='18' fill='none' stroke='%23D97706' stroke-width='4'/><text x='50%' y='57%' text-anchor='middle' font-size='22' font-weight='bold' fill='%23FFFFFF' font-family='Georgia,serif'>VS</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Traditional Indian Portal Tri-Color Top Strip -->
+  <div class="tricolor-strip" aria-hidden="true">
+    <span class="saffron"></span>
+    <span class="white"></span>
+    <span class="green"></span>
+  </div>
+
+  <!-- Official Masthead -->
+  <header class="masthead">
+    <div class="brand">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="38" height="38">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#E2B14C" stroke-width="2.2" />
+          <circle cx="24" cy="24" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.65" />
+          <path d="M24 8v32M8 24h32M13 13l22 22M35 13L13 35" stroke="#E2B14C" stroke-width="1.2" opacity="0.7" />
+          <circle cx="24" cy="24" r="4.5" fill="#E2B14C" />
+        </svg>
+      </div>
+      <div>
+        <div class="portal-kicker">MSME REGULATORY READINESS &amp; ADVISORY DESK · TEAM ORBITALS</div>
+        <h1>VyaparSetu AI <span class="badge-scope">Single-Journey Compliance Navigator</span></h1>
+      </div>
+    </div>
+
+    <div class="masthead-actions">
+      <div class="voice-picker-wrap">
+        <label for="voiceSelect">Indian Voice</label>
+        <select id="voiceSelect" title="Select Indian Neural Voice">
+          <option value="hi-IN-SwaraNeural">Swara (Hindi/Hinglish · Female)</option>
+          <option value="hi-IN-MadhurNeural">Madhur (Hindi/Hinglish · Male)</option>
+          <option value="en-IN-NeerjaNeural">Neerja (Indian English · Female)</option>
+          <option value="en-IN-PrabhatNeural">Prabhat (Indian English · Male)</option>
+        </select>
+        <button type="button" class="btn-ghost" id="btnTestVoice" title="Preview selected Indian neural voice">🔊 Test</button>
+      </div>
+      <button type="button" class="btn-ghost" id="btnBenchmark">Evaluation Suite</button>
+      <button type="button" class="btn-gold" id="btnNewSession">+ New Consultation</button>
+    </div>
+  </header>
+
+  <!-- Telemetry & Application Status Ribbon -->
+  <section class="status-ribbon" id="telemetryBar">
+    <div class="ribbon-item">
+      <span class="r-label">Consultation Status</span>
+      <strong id="stateLabel">Clarifying Business Facts</strong>
+      <code id="stateBadge" class="state-code">CLARIFYING_FACTS</code>
+    </div>
+    <div class="ribbon-item">
+      <span class="r-label">Active Regulatory Journey</span>
+      <strong>FSSAI Food Business Registration &amp; State License</strong>
+    </div>
+    <div class="ribbon-metrics">
+      <span>STT Conf: <strong id="confVal">1.00</strong></span>
+      <span>Latency: <strong id="latencyVal">0 ms</strong></span>
+      <span>LLM Tokens: <strong id="tokensVal">0</strong></span>
+      <span>Est. Cost: <strong id="costVal">₹0.00</strong></span>
+      <span id="speakingPill" class="speaking-pill hidden" title="Click to stop voice playback" role="button" tabindex="0">🔊 Speaking... (Stop)</span>
+    </div>
+  </section>
+
+  <!-- 5-Stage Compliance Workflow Stepper -->
+  <nav class="stepper" id="workflowStepper" aria-label="Regulatory Navigation Progress">
+    <div class="step active" data-step="1"><span>1</span> Voice / Text Intake</div>
+    <div class="step" data-step="2"><span>2</span> Business Facts</div>
+    <div class="step" data-step="3"><span>3</span> Statutory Pathway</div>
+    <div class="step" data-step="4"><span>4</span> Document Verification</div>
+    <div class="step" data-step="5"><span>5</span> Decision Pack / Escalation</div>
+  </nav>
+
+  <div id="toastBanner" class="toast hidden" role="alert"></div>
+
+  <main class="layout">
+    <!-- LEFT COLUMN: Voice & Guided Consultation Desk -->
+    <section class="panel chat-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Guided Voice &amp; Hinglish Consultation</h2>
+          <p class="muted-caption">Speak naturally in Hindi, Hinglish, or Indian English</p>
+        </div>
+        <label class="tts-toggle" title="Auto-play Indian Neural Voice replies">
+          <input type="checkbox" id="ttsToggle" checked />
+          <span>Auto Voice Reply</span>
+        </label>
+      </div>
+
+      <div class="quick-scenarios">
+        <span class="label">Sample MSME Scenarios:</span>
+        <button class="chip" data-scenario="s1a" data-msg="Mera cloud kitchen hai Delhi me, turnover 10 lakh hai, owned premises hai">Case 1a: 10L Kitchen</button>
+        <button class="chip" data-scenario="s1b" data-msg="Sorry, pichle saal ka turnover 18 lakh tha">Case 1b: Revise → 18L</button>
+        <button class="chip" data-scenario="s2" data-msg="Mera cloud kitchen hai Maharashtra me, turnover 8 lakh hai, rented shop hai, PAN aur Aadhaar hai, NOC nahi hai">Case 2: Missing NOC</button>
+        <button class="chip" data-scenario="s3" data-msg="Main ghar aur shared coworking kitchen dono se kaam karta hoon, turnover 15 lakh hai, Delhi me">Case 3: Shared Kitchen</button>
+        <button class="chip" data-scenario="s4" data-msg="Mera food business abhi start nahi hua aur koi premises nahi hai">Case 4: Prerequisite Unmet</button>
+        <button class="chip" data-scenario="s5" data-msg="Mera food manufacturer unit hai UP me, turnover 25 lakh hai, owned hai, lekin GST aur Udyam me alag-alag category hai">Case 5: GST–Udyam Conflict</button>
+        <button class="chip" data-scenario="s6" data-conf="0.45" data-msg="Mera cloud kitchen hai Delhi me, turnover 10 lakh hai, owned premises hai">Case 6: Noisy Audio (&lt;0.65)</button>
+      </div>
+
+      <div class="chat-log" id="chatLog"></div>
+
+      <!-- Inline Audio Confirmation Bar -->
+      <div id="audioPendingBar" class="audio-pending-bar hidden">
+        <div class="audio-pending-head">
+          <strong id="audioPendingTitle">Audio Captured — Confirm Spoken Transcript</strong>
+          <button type="button" class="link-btn" id="dismissAudioPending">Cancel</button>
+        </div>
+        <audio id="audioPreviewPlayer" controls class="audio-player hidden"></audio>
+        <div class="audio-pending-row">
+          <input type="text" id="audioTranscriptInput" placeholder="Confirm or edit spoken Hinglish statement..." />
+          <button type="button" class="btn-navy" id="submitAudioTranscriptBtn">Submit Audio</button>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <button type="button" class="mic-btn" id="micBtn" title="Speak in Hindi / Hinglish / Indian English">🎤 Speak</button>
+        <label class="audio-upload-btn" title="Upload .wav/.webm/.mp3 recording">
+          🎙 Audio
+          <input type="file" id="audioFileInput" accept=".wav,.webm,.mp3,.ogg,.m4a" hidden />
+        </label>
+        <input type="text" id="textInput" placeholder="Apne business ke baare me bolein ya type karein..." />
+        <button type="button" class="btn-navy" id="sendBtn">Send</button>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Statutory Assessment & Decision Pack -->
+    <section class="panel inspector-panel">
+      <div class="pathway-banner">
+        <div>
+          <div class="small-label">DETERMINISTIC STATUTORY PATHWAY (RULE-ENGINE VERIFIED)</div>
+          <div class="pathway-title" id="pathwayTitle">Awaiting mandatory business facts...</div>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="btn-outline-navy" id="btnDownloadJson">⬇ Export JSON</button>
+          <button type="button" class="btn-navy" id="btnOpenReport">🖨 Official Report (PDF)</button>
+        </div>
+      </div>
+
+      <div id="statusCallout" class="callout info">
+        Please share your business type, annual turnover, premises ownership, and operating state.
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="tabRules">1. Business Profile &amp; Rules</button>
+        <button type="button" class="tab-btn" data-tab="tabDocs">2. Document Checklist &amp; Clauses (<span id="missingDocsBadge">0</span>)</button>
+        <button type="button" class="tab-btn" data-tab="tabPack">3. Decision Pack, Audit &amp; Eval</button>
+      </div>
+
+      <!-- TAB 1: Profile & 4-Buckets -->
+      <div id="tabRules" class="tab-pane active">
+        <div class="card">
+          <div class="card-head">
+            <h3>Verified Business Profile</h3>
+            <button type="button" class="btn-outline-navy" id="applyProfileBtn">Update &amp; Re-evaluate</button>
+          </div>
+          <div class="profile-grid">
+            <label>Business Name
+              <input type="text" id="profBusinessName" placeholder="e.g. Sharma Cloud Kitchen" />
+            </label>
+            <label>Business Category
+              <select id="profBusinessType">
+                <option value="">-- Select Category --</option>
+                <option value="cloud_kitchen">Cloud Kitchen / Cafe / Restaurant</option>
+                <option value="food_manufacturer">Food Manufacturer / Bakery</option>
+                <option value="catering">Catering Service</option>
+                <option value="retail_trader">Retail Trader / Kirana Store</option>
+                <option value="not_started">Not Yet Operational</option>
+              </select>
+            </label>
+            <label>Estimated Annual Turnover (₹)
+              <input type="number" id="profTurnover" placeholder="e.g. 1000000" min="0" step="50000" />
+            </label>
+            <label>Premises Ownership
+              <select id="profPremises">
+                <option value="">-- Select Premises --</option>
+                <option value="owned">Owned Premises</option>
+                <option value="rented">Rented / Leased Premises</option>
+                <option value="home_based">Home-Based Kitchen</option>
+                <option value="shared_kitchen">Shared / Hybrid Coworking Kitchen</option>
+                <option value="none">No Identifiable Premises</option>
+              </select>
+            </label>
+            <label>Operating State / UT
+              <input type="text" id="profState" placeholder="e.g. Delhi, Maharashtra" />
+            </label>
+          </div>
+          <div class="profile-flags">
+            <label class="inline-check"><input type="checkbox" id="profInterstate" /> Inter-state food supply</label>
+            <label class="inline-check"><input type="checkbox" id="profConflict" /> Conflicting GST / Udyam records</label>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 12px;">
+          <div class="card-head">
+            <h3>4-Bucket Regulatory Requirement Classification</h3>
+            <span class="bucket-counts" id="bucketCounts">0 rules evaluated</span>
+          </div>
+          <div id="bucketsContainer" class="list-box">No rules evaluated yet.</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Documents & Official Clauses -->
+      <div id="tabDocs" class="tab-pane">
+        <div class="card">
+          <div class="card-head">
+            <h3>Personalized Supporting Document Checklist</h3>
+            <div class="doc-quick-upload">
+              <select id="docKeySelect" title="Select document type">
+                <option value="">Auto-detect document</option>
+                <option value="pan">PAN Card</option>
+                <option value="aadhaar">Aadhaar / Govt Photo ID</option>
+                <option value="rent_agreement">Registered Rent Agreement</option>
+                <option value="noc_owner">Landlord NOC</option>
+                <option value="electricity_bill">Electricity Bill / Sale Deed</option>
+                <option value="fsms_plan">FSMS Declaration</option>
+                <option value="layout_plan">Kitchen / Unit Layout Plan</option>
+                <option value="water_test_report">NABL Water Test Report</option>
+              </select>
+              <label class="btn-outline-navy upload-lbl">
+                📎 Upload File
+                <input type="file" id="docFileInput" accept=".txt,.pdf,.png,.jpg,.jpeg,.json,.csv" hidden />
+              </label>
+            </div>
+          </div>
+          <div id="checklistContainer" class="list-box auto-height">Awaiting pathway evaluation.</div>
+        </div>
+
+        <div class="card" style="margin-top: 12px;">
+          <h3>Official Government Material &amp; Clause Citations</h3>
+          <div id="clausesContainer" class="list-box">Relevant official government clauses will appear here.</div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Decision Pack, Audit & Eval -->
+      <div id="tabPack" class="tab-pane">
+        <div id="structuredOutputCard" class="card">
+          <h3>Regulatory-Readiness Decision Pack</h3>
+          <div id="structuredOutputBody" class="list-box auto-height">Complete mandatory business facts to generate your Decision Pack, Mock Draft, or Authority Escalation Brief.</div>
+        </div>
+
+        <div id="benchmarkCard" class="card hidden" style="margin-top: 12px;">
+          <div class="card-head">
+            <h3>Challenge III Stress Suite &amp; Code-Mixed Evaluation</h3>
+            <button type="button" class="link-btn" id="closeBenchmarkBtn">Hide</button>
+          </div>
+          <div id="benchmarkBody" class="list-box auto-height"></div>
+        </div>
+
+        <div class="card" style="margin-top: 12px;">
+          <h3>Immutable Consultation Audit Trail (<span id="auditCount">1</span>)</h3>
+          <div id="auditContainer" class="list-box">No events recorded yet.</div>
+        </div>
+
+        <details class="raw-json-details" style="margin-top: 12px;">
+          <summary>Technical Appendix: Inspect Raw Decision Pack JSON</summary>
+          <pre id="packOutput" class="json-box">{}</pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <span><strong>Statutory Guardrail:</strong> VyaparSetu AI generates mock readiness drafts only and never submits live applications or claims regulatory approval.</span>
+    <span>Deterministic Engine: Zero LLM tokens used for threshold or eligibility math.</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
